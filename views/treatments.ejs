@@ -1,0 +1,253 @@
+<%- include('layout', { 
+    title: 'Tedavi Tanımı', 
+    currentPage: 'treatments',
+    body: `
+    <div class="page-container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <div class="page-title-section">
+                <h1>Tedavi Yönetimi</h1>
+            </div>
+            <div class="page-actions">
+                <button class="btn btn-secondary" id="filterBtn">
+                    <i class="fas fa-filter"></i>
+                    Filtrele
+                </button>
+                <button class="btn btn-primary" id="addTreatmentBtn">
+                    <i class="fas fa-plus"></i>
+                    Yeni Tedavi
+                </button>
+            </div>
+        </div>
+
+        <!-- Definitions Tabs -->
+        <div class="settings-container">
+            <div class="settings-tabs">
+                <button class="tab-btn" data-tab="products" onclick="window.location.href='/products'">Ürün Yönetimi</button>
+                <button class="tab-btn" data-tab="services" onclick="window.location.href='/services'">Hizmet Yönetimi</button>
+                <button class="tab-btn active" data-tab="treatments" onclick="window.location.href='/treatments'">Tedavi Yönetimi</button>
+                <button class="tab-btn" data-tab="packages" onclick="window.location.href='/packages'">Paket Yönetimi</button>
+                <button class="tab-btn" data-tab="inventory" onclick="window.location.href='/inventory'">Envanter Yönetimi</button>
+                <button class="tab-btn" data-tab="promotions" onclick="window.location.href='/promotions'">Kampanya Yönetimi</button>
+            </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters-section" id="filtersSection" style="display: none;">
+            <div class="filter-row">
+                <div class="filter-group">
+                    <label>Kategori</label>
+                    <select id="categoryFilter" class="form-control">
+                        <option value="">Tümü</option>
+                        <option value="aesthetic">Estetik</option>
+                        <option value="laser">Lazer</option>
+                        <option value="skincare">Cilt Bakımı</option>
+                        <option value="medical">Medikal</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Seviye</label>
+                    <select id="levelFilter" class="form-control">
+                        <option value="">Tümü</option>
+                        <option value="standard">Standart</option>
+                        <option value="certified">Sertifikalı</option>
+                        <option value="expert">Uzman</option>
+                        <option value="doctor">Doktor</option>
+                    </select>
+                </div>
+                <div class="filter-actions">
+                    <button class="btn btn-primary" id="applyFilters">Uygula</button>
+                    <button class="btn btn-secondary" id="clearFilters">Temizle</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Treatments Grid -->
+        <div class="treatments-grid">
+                <div class="beauty-card">
+                    <div class="card-header">
+                        <h3> Botoks</h3>
+                        <span class="price">₺800</span>
+                    </div>
+                    <div class="card-content">
+                        <p>Profesyonel botoks uygulaması</p>
+                        <div class="treatment-details">
+                            <span class="duration">⏱ 30 dk</span>
+                            <span class="category"> Estetik</span>
+                            <span class="level">🔴 Uzman Gerekli</span>
+                        </div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn-edit">Düzenle</button>
+                        <button class="btn-delete">Sil</button>
+                    </div>
+                </div>
+
+                <div class="beauty-card">
+                    <div class="card-header">
+                        <h3> Lazer Epilasyon</h3>
+                        <span class="price">₺400</span>
+                    </div>
+                    <div class="card-content">
+                        <p>Kalıcı lazer epilasyon tedavisi</p>
+                        <div class="treatment-details">
+                            <span class="duration">⏱ 45 dk</span>
+                            <span class="category"> Lazer</span>
+                            <span class="level">🟡 Sertifikalı</span>
+                        </div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn-edit">Düzenle</button>
+                        <button class="btn-delete">Sil</button>
+                    </div>
+                </div>
+
+                <div class="beauty-card">
+                    <div class="card-header">
+                        <h3> Mezoterapi</h3>
+                        <span class="price">₺600</span>
+                    </div>
+                    <div class="card-content">
+                        <p>Cilt yenileme mezoterapi tedavisi</p>
+                        <div class="treatment-details">
+                            <span class="duration">⏱ 60 dk</span>
+                            <span class="category"> Cilt Bakımı</span>
+                            <span class="level">🔴 Uzman Gerekli</span>
+                        </div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn-edit">Düzenle</button>
+                        <button class="btn-delete">Sil</button>
+                    </div>
+                </div>
+
+                <div class="beauty-card">
+                    <div class="card-header">
+                        <h3> PRP Tedavisi</h3>
+                        <span class="price">₺1200</span>
+                    </div>
+                    <div class="card-content">
+                        <p>Platelet Rich Plasma tedavisi</p>
+                        <div class="treatment-details">
+                            <span class="duration">⏱ 90 dk</span>
+                            <span class="category"> Medikal</span>
+                            <span class="level">🔴 Doktor Gerekli</span>
+                        </div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn-edit">Düzenle</button>
+                        <button class="btn-delete">Sil</button>
+                    </div>
+                </div>
+
+                <div class="beauty-card">
+                    <div class="card-header">
+                        <h3> Hydrafacial</h3>
+                        <span class="price">₺350</span>
+                    </div>
+                    <div class="card-content">
+                        <p>Derinlemesine cilt temizleme</p>
+                        <div class="treatment-details">
+                            <span class="duration">⏱ 75 dk</span>
+                            <span class="category"> Cilt Bakımı</span>
+                            <span class="level">🟢 Standart</span>
+                        </div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn-edit">Düzenle</button>
+                        <button class="btn-delete">Sil</button>
+                    </div>
+                </div>
+
+                <div class="beauty-card">
+                    <div class="card-header">
+                        <h3> Dermapen</h3>
+                        <span class="price">₺500</span>
+                    </div>
+                    <div class="card-content">
+                        <p>Mikro iğneleme tedavisi</p>
+                        <div class="treatment-details">
+                            <span class="duration">⏱ 60 dk</span>
+                            <span class="category"> Cilt Yenileme</span>
+                            <span class="level">🟡 Sertifikalı</span>
+                        </div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn-edit">Düzenle</button>
+                        <button class="btn-delete">Sil</button>
+                    </div>
+                </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Treatment Modal -->
+    <div id="treatmentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="treatmentModalTitle">Yeni Tedavi</h3>
+                <button class="modal-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="treatmentForm">
+                <div class="modal-body">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="treatmentName">Tedavi Adı *</label>
+                            <input type="text" id="treatmentName" name="name" required 
+                                   placeholder="Tedavi adını girin">
+                        </div>
+                        <div class="form-group">
+                            <label for="treatmentCategory">Kategori *</label>
+                            <select id="treatmentCategory" name="category" required>
+                                <option value="">Kategori seçin</option>
+                                <option value="aesthetic">Estetik</option>
+                                <option value="laser">Lazer</option>
+                                <option value="skincare">Cilt Bakımı</option>
+                                <option value="medical">Medikal</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="treatmentPrice">Fiyat (₺) *</label>
+                            <input type="number" id="treatmentPrice" name="price" required 
+                                   min="0" step="0.01" placeholder="0.00">
+                        </div>
+                        <div class="form-group">
+                            <label for="treatmentDuration">Süre (dakika)</label>
+                            <input type="number" id="treatmentDuration" name="duration" 
+                                   min="15" max="300" placeholder="60">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="treatmentLevel">Seviye *</label>
+                            <select id="treatmentLevel" name="level" required>
+                                <option value="">Seviye seçin</option>
+                                <option value="standard">Standart</option>
+                                <option value="certified">Sertifikalı</option>
+                                <option value="expert">Uzman</option>
+                                <option value="doctor">Doktor</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="treatmentDescription">Açıklama</label>
+                        <textarea id="treatmentDescription" name="description" rows="3" 
+                                  placeholder="Tedavi açıklaması..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="cancelTreatment">İptal</button>
+                    <button type="submit" class="btn btn-primary" id="saveTreatment">Kaydet</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    `,
+    pageScript: 'treatments'
+}) %>

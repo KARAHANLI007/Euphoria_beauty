@@ -1,0 +1,231 @@
+<%- include('layout', { 
+    title: 'Hizmet Tanımı', 
+    currentPage: 'services',
+    body: `
+    <div class="page-container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <div class="page-title-section">
+                <h1>Hizmet Yönetimi</h1>
+            </div>
+            <div class="page-actions">
+                <button class="btn btn-secondary" id="filterBtn">
+                    <i class="fas fa-filter"></i>
+                    Filtrele
+                </button>
+                <button class="btn btn-primary" id="addServiceBtn">
+                    <i class="fas fa-plus"></i>
+                    Yeni Hizmet
+                </button>
+            </div>
+        </div>
+
+        <!-- Definitions Tabs -->
+        <div class="settings-container">
+            <div class="settings-tabs">
+                <button class="tab-btn" data-tab="products" onclick="window.location.href='/products'">Ürün Yönetimi</button>
+                <button class="tab-btn active" data-tab="services" onclick="window.location.href='/services'">Hizmet Yönetimi</button>
+                <button class="tab-btn" data-tab="treatments" onclick="window.location.href='/treatments'">Tedavi Yönetimi</button>
+                <button class="tab-btn" data-tab="packages" onclick="window.location.href='/packages'">Paket Yönetimi</button>
+                <button class="tab-btn" data-tab="inventory" onclick="window.location.href='/inventory'">Envanter Yönetimi</button>
+                <button class="tab-btn" data-tab="promotions" onclick="window.location.href='/promotions'">Kampanya Yönetimi</button>
+            </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters-section" id="filtersSection" style="display: none;">
+            <div class="filter-row">
+                <div class="filter-group">
+                    <label>Kategori</label>
+                    <select id="categoryFilter" class="form-control">
+                        <option value="">Tümü</option>
+                        <option value="skincare">Cilt Bakımı</option>
+                        <option value="haircare">Saç Bakımı</option>
+                        <option value="makeup">Makyaj</option>
+                        <option value="nailcare">El & Ayak Bakımı</option>
+                        <option value="massage">Masaj</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Fiyat Aralığı</label>
+                    <input type="number" id="minPrice" class="form-control" placeholder="Min">
+                    <input type="number" id="maxPrice" class="form-control" placeholder="Max">
+                </div>
+                <div class="filter-actions">
+                    <button class="btn btn-primary" id="applyFilters">Uygula</button>
+                    <button class="btn btn-secondary" id="clearFilters">Temizle</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Services Grid -->
+        <div class="services-grid">
+                <div class="beauty-card">
+                    <div class="card-header">
+                        <h3> Manikür & Pedikür</h3>
+                        <span class="price">₺150</span>
+                    </div>
+                    <div class="card-content">
+                        <p>Profesyonel manikür ve pedikür hizmetleri</p>
+                        <div class="service-details">
+                            <span class="duration">⏱ 60 dk</span>
+                            <span class="category"> El & Ayak Bakımı</span>
+                        </div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn-edit">Düzenle</button>
+                        <button class="btn-delete">Sil</button>
+                    </div>
+                </div>
+
+                <div class="beauty-card">
+                    <div class="card-header">
+                        <h3> Makyaj</h3>
+                        <span class="price">₺200</span>
+                    </div>
+                    <div class="card-content">
+                        <p>Özel günler için profesyonel makyaj</p>
+                        <div class="service-details">
+                            <span class="duration">⏱ 90 dk</span>
+                            <span class="category"> Güzellik</span>
+                        </div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn-edit">Düzenle</button>
+                        <button class="btn-delete">Sil</button>
+                    </div>
+                </div>
+
+                <div class="beauty-card">
+                    <div class="card-header">
+                        <h3> Cilt Bakımı</h3>
+                        <span class="price">₺300</span>
+                    </div>
+                    <div class="card-content">
+                        <p>Profesyonel cilt temizleme ve bakım</p>
+                        <div class="service-details">
+                            <span class="duration">⏱ 120 dk</span>
+                            <span class="category"> Cilt Bakımı</span>
+                        </div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn-edit">Düzenle</button>
+                        <button class="btn-delete">Sil</button>
+                    </div>
+                </div>
+
+                <div class="beauty-card">
+                    <div class="card-header">
+                        <h3> Saç Kesimi</h3>
+                        <span class="price">₺100</span>
+                    </div>
+                    <div class="card-content">
+                        <p>Profesyonel saç kesimi ve şekillendirme</p>
+                        <div class="service-details">
+                            <span class="duration">⏱ 45 dk</span>
+                            <span class="category"> Saç Bakımı</span>
+                        </div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn-edit">Düzenle</button>
+                        <button class="btn-delete">Sil</button>
+                    </div>
+                </div>
+
+                <div class="beauty-card">
+                    <div class="card-header">
+                        <h3> Masaj</h3>
+                        <span class="price">₺250</span>
+                    </div>
+                    <div class="card-content">
+                        <p>Rahatlama ve stres giderme masajı</p>
+                        <div class="service-details">
+                         <span class="duration">⏱ 60 dk</span>
+                            <span class="category"> Masaj</span>
+                        </div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn-edit">Düzenle</button>
+                        <button class="btn-delete">Sil</button>
+                    </div>
+                </div>
+
+                <div class="beauty-card">
+                    <div class="card-header">
+                        <h3> Kaş & Kirpik</h3>
+                        <span class="price">₺80</span>
+                    </div>
+                    <div class="card-content">
+                        <p>Kaş şekillendirme ve kirpik bakımı</p>
+                        <div class="service-details">
+                            <span class="duration">⏱ 30 dk</span>
+                            <span class="category"> Yüz Bakımı</span>
+                        </div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn-edit">Düzenle</button>
+                        <button class="btn-delete">Sil</button>
+                    </div>
+                </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Service Modal -->
+    <div id="serviceModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="serviceModalTitle">Yeni Hizmet</h3>
+                <button class="modal-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="serviceForm">
+                <div class="modal-body">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="serviceName">Hizmet Adı *</label>
+                            <input type="text" id="serviceName" name="name" required 
+                                   placeholder="Hizmet adını girin">
+                        </div>
+                        <div class="form-group">
+                            <label for="serviceCategory">Kategori *</label>
+                            <select id="serviceCategory" name="category" required>
+                                <option value="">Kategori seçin</option>
+                                <option value="skincare">Cilt Bakımı</option>
+                                <option value="haircare">Saç Bakımı</option>
+                                <option value="makeup">Makyaj</option>
+                                <option value="nailcare">El & Ayak Bakımı</option>
+                                <option value="massage">Masaj</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="servicePrice">Fiyat (₺) *</label>
+                            <input type="number" id="servicePrice" name="price" required 
+                                   min="0" step="0.01" placeholder="0.00">
+                        </div>
+                        <div class="form-group">
+                            <label for="serviceDuration">Süre (dakika)</label>
+                            <input type="number" id="serviceDuration" name="duration" 
+                                   min="15" max="300" placeholder="60">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="serviceDescription">Açıklama</label>
+                        <textarea id="serviceDescription" name="description" rows="3" 
+                                  placeholder="Hizmet açıklaması..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="cancelService">İptal</button>
+                    <button type="submit" class="btn btn-primary" id="saveService">Kaydet</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    `,
+    pageScript: 'services'
+}) %>

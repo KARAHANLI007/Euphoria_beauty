@@ -1,0 +1,209 @@
+<%- include('layout', { 
+    title: 'Tanımlamalar', 
+    currentPage: 'definitions',
+    pageScript: 'products',
+    body: `
+    <div class="page-container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <div class="page-title-section">
+                <h1>Ürün Yönetimi</h1>
+            </div>
+            <div class="page-actions">
+                <button class="btn btn-secondary" id="filterBtn">
+                    <i class="fas fa-filter"></i>
+                    Filtrele
+                </button>
+                <button class="btn btn-primary" id="addProductBtn">
+                    <i class="fas fa-plus"></i>
+                    Yeni Ürün
+                </button>
+            </div>
+        </div>
+
+        <!-- Definitions Tabs -->
+        <div class="settings-container">
+            <div class="settings-tabs">
+                <button class="tab-btn active" data-tab="products" onclick="window.location.href='/products'">Ürün Yönetimi</button>
+                <button class="tab-btn" data-tab="services" onclick="window.location.href='/services'">Hizmet Yönetimi</button>
+                <button class="tab-btn" data-tab="treatments" onclick="window.location.href='/treatments'">Tedavi Yönetimi</button>
+                <button class="tab-btn" data-tab="packages" onclick="window.location.href='/packages'">Paket Yönetimi</button>
+                <button class="tab-btn" data-tab="inventory" onclick="window.location.href='/inventory'">Envanter Yönetimi</button>
+                <button class="tab-btn" data-tab="promotions" onclick="window.location.href='/promotions'">Kampanya Yönetimi</button>
+            </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters-section" id="filtersSection" style="display: none;">
+            <div class="filter-row">
+                <div class="filter-group">
+                    <label>Kategori</label>
+                    <select id="categoryFilter" class="form-control">
+                        <option value="">Tümü</option>
+                        <option value="skincare">Cilt Bakımı</option>
+                        <option value="haircare">Saç Bakımı</option>
+                        <option value="makeup">Makyaj</option>
+                        <option value="tools">Araçlar</option>
+                        <option value="supplies">Sarf Malzemeleri</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Durum</label>
+                    <select id="statusFilter" class="form-control">
+                        <option value="">Tümü</option>
+                        <option value="active">Aktif</option>
+                        <option value="inactive">Pasif</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Stok Durumu</label>
+                    <select id="stockFilter" class="form-control">
+                        <option value="">Tümü</option>
+                        <option value="in-stock">Stokta</option>
+                        <option value="low-stock">Az Stok</option>
+                        <option value="out-of-stock">Stok Yok</option>
+                    </select>
+                </div>
+                <div class="filter-actions">
+                    <button class="btn btn-primary" id="applyFilters">Uygula</button>
+                    <button class="btn btn-secondary" id="clearFilters">Temizle</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Products Table -->
+        <div class="table-container">
+            <div class="table-header">
+                <div class="table-title">
+                    <h3>Ürün Listesi</h3>
+                    <span class="table-count" id="productCount">0 ürün</span>
+                </div>
+                <div class="table-actions">
+                    <button class="btn btn-icon" id="refreshBtn" title="Yenile">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                    <button class="btn btn-icon" id="exportBtn" title="Dışa Aktar">
+                        <i class="fas fa-download"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="table-responsive">
+                <table class="data-table" id="productsTable">
+                    <thead>
+                        <tr>
+                            <th>
+                                <input type="checkbox" id="selectAll">
+                            </th>
+                            <th>Ürün</th>
+                            <th>Kategori</th>
+                            <th>Marka</th>
+                            <th>Fiyat</th>
+                            <th>Maliyet</th>
+                            <th>Stok</th>
+                            <th>Durum</th>
+                            <th>İşlemler</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productsTableBody">
+                        <tr class="empty-row">
+                            <td colspan="9">
+                                <div class="empty-state">
+                                    <i class="fas fa-box"></i>
+                                    <p>Henüz ürün kaydı yok</p>
+                                    <button class="btn btn-primary" id="addFirstProduct">İlk Ürünü Ekle</button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Product Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="productModalTitle">Yeni Ürün</h3>
+                <button class="modal-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="productForm">
+                <div class="modal-body">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="productName">Ürün Adı *</label>
+                            <input type="text" id="productName" name="name" required 
+                                   placeholder="Ürün adını girin">
+                        </div>
+                        <div class="form-group">
+                            <label for="productCategory">Kategori *</label>
+                            <select id="productCategory" name="category" required>
+                                <option value="">Kategori seçin</option>
+                                <option value="skincare">Cilt Bakımı</option>
+                                <option value="haircare">Saç Bakımı</option>
+                                <option value="makeup">Makyaj</option>
+                                <option value="tools">Araçlar</option>
+                                <option value="supplies">Sarf Malzemeleri</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="productBrand">Marka</label>
+                            <input type="text" id="productBrand" name="brand" 
+                                   placeholder="Ürün markası">
+                        </div>
+                        <div class="form-group">
+                            <label for="productBarcode">Barkod</label>
+                            <input type="text" id="productBarcode" name="barcode" 
+                                   placeholder="Ürün barkodu">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="productPrice">Satış Fiyatı (₺) *</label>
+                            <input type="number" id="productPrice" name="price" required 
+                                   min="0" step="0.01" placeholder="0.00">
+                        </div>
+                        <div class="form-group">
+                            <label for="productCost">Maliyet (₺)</label>
+                            <input type="number" id="productCost" name="cost" 
+                                   min="0" step="0.01" placeholder="0.00">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="productStock">Stok Miktarı</label>
+                            <input type="number" id="productStock" name="stock" 
+                                   min="0" placeholder="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="productStatus">Durum</label>
+                            <select id="productStatus" name="status">
+                                <option value="active">Aktif</option>
+                                <option value="inactive">Pasif</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="productDescription">Açıklama</label>
+                        <textarea id="productDescription" name="description" rows="3" 
+                                  placeholder="Ürün açıklaması..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="cancelProduct">İptal</button>
+                    <button type="submit" class="btn btn-primary" id="saveProduct">Kaydet</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    `
+}) %>

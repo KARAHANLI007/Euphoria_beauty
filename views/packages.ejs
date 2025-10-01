@@ -1,0 +1,295 @@
+<%- include('layout', { 
+    title: 'Paketler', 
+    currentPage: 'packages',
+    body: `
+    <div class="page-container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <div class="page-title-section">
+                <h1>Paket Yönetimi</h1>
+            </div>
+            <div class="page-actions">
+                <button class="btn btn-secondary" id="filterBtn">
+                    <i class="fas fa-filter"></i>
+                    Filtrele
+                </button>
+                <button class="btn btn-primary" id="addPackageBtn">
+                    <i class="fas fa-plus"></i>
+                    Yeni Paket
+                </button>
+            </div>
+        </div>
+
+        <!-- Definitions Tabs -->
+        <div class="settings-container">
+            <div class="settings-tabs">
+                <button class="tab-btn" data-tab="products" onclick="window.location.href='/products'">Ürün Yönetimi</button>
+                <button class="tab-btn" data-tab="services" onclick="window.location.href='/services'">Hizmet Yönetimi</button>
+                <button class="tab-btn" data-tab="treatments" onclick="window.location.href='/treatments'">Tedavi Yönetimi</button>
+                <button class="tab-btn active" data-tab="packages" onclick="window.location.href='/packages'">Paket Yönetimi</button>
+                <button class="tab-btn" data-tab="inventory" onclick="window.location.href='/inventory'">Envanter Yönetimi</button>
+                <button class="tab-btn" data-tab="promotions" onclick="window.location.href='/promotions'">Kampanya Yönetimi</button>
+            </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters-section" id="filtersSection" style="display: none;">
+            <div class="filter-row">
+                <div class="filter-group">
+                    <label>Kategori</label>
+                    <select id="categoryFilter" class="form-control">
+                        <option value="">Tümü</option>
+                        <option value="beauty">Güzellik</option>
+                        <option value="skincare">Cilt Bakımı</option>
+                        <option value="relaxation">Rahatlama</option>
+                        <option value="aesthetic">Estetik</option>
+                        <option value="haircare">Saç Bakımı</option>
+                        <option value="special">Özel Günler</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Fiyat Aralığı</label>
+                    <input type="number" id="minPrice" class="form-control" placeholder="Min">
+                    <input type="number" id="maxPrice" class="form-control" placeholder="Max">
+                </div>
+                <div class="filter-actions">
+                    <button class="btn btn-primary" id="applyFilters">Uygula</button>
+                    <button class="btn btn-secondary" id="clearFilters">Temizle</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Packages Grid -->
+        <div class="packages-grid">
+                <div class="beauty-card package-card">
+                    <div class="package-badge"> Popüler</div>
+                    <div class="card-header">
+                        <h3> VIP Güzellik Paketi</h3>
+                        <span class="price">₺1,500</span>
+                    </div>
+                    <div class="card-content">
+                        <p>Kapsamlı güzellik bakım paketi</p>
+                        <div class="package-services">
+                            <span> Manikür & Pedikür</span>
+                            <span> Makyaj</span>
+                            <span> Cilt Bakımı</span>
+                            <span> Saç Kesimi</span>
+                        </div>
+                        <div class="package-details">
+                            <span class="duration">⏱ 4 Saat</span>
+                            <span class="sessions"> 1 Seans</span>
+                            <span class="discount"> %20 İndirim</span>
+                        </div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn-edit">Düzenle</button>
+                        <button class="btn-delete">Sil</button>
+                    </div>
+                </div>
+
+                <div class="beauty-card package-card">
+                    <div class="package-badge"> Premium</div>
+                    <div class="card-header">
+                        <h3> Cilt Bakım Paketi</h3>
+                        <span class="price">₺800</span>
+                    </div>
+                    <div class="card-content">
+                        <p>Profesyonel cilt bakım serisi</p>
+                        <div class="package-services">
+                            <span> Cilt Temizleme</span>
+                            <span> Hydrafacial</span>
+                            <span> Mezoterapi</span>
+                        </div>
+                        <div class="package-details">
+                            <span class="duration">⏱ 3 Saat</span>
+                            <span class="sessions"> 3 Seans</span>
+                            <span class="discount"> %15 İndirim</span>
+                        </div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn-edit">Düzenle</button>
+                        <button class="btn-delete">Sil</button>
+                    </div>
+                </div>
+
+                <div class="beauty-card package-card">
+                    <div class="card-header">
+                        <h3> Rahatlama Paketi</h3>
+                        <span class="price">₺600</span>
+                    </div>
+                    <div class="card-content">
+                        <p>Stres giderme ve rahatlama</p>
+                        <div class="package-services">
+                            <span> Masaj</span>
+                            <span> Aromaterapi</span>
+                            <span> Mum Terapisi</span>
+                        </div>
+                        <div class="package-details">
+                            <span class="duration">⏱ 2 Saat</span>
+                            <span class="sessions"> 2 Seans</span>
+                            <span class="discount"> %10 İndirim</span>
+                        </div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn-edit">Düzenle</button>
+                        <button class="btn-delete">Sil</button>
+                    </div>
+                </div>
+
+                <div class="beauty-card package-card">
+                    <div class="package-badge"> Lüks</div>
+                    <div class="card-header">
+                        <h3> Estetik Paketi</h3>
+                        <span class="price">₺2,500</span>
+                    </div>
+                    <div class="card-content">
+                        <p>Premium estetik tedavi paketi</p>
+                        <div class="package-services">
+                            <span> Botoks</span>
+                            <span> PRP</span>
+                            <span> Dermapen</span>
+                            <span> Mezoterapi</span>
+                        </div>
+                        <div class="package-details">
+                            <span class="duration">⏱ 5 Saat</span>
+                            <span class="sessions"> 4 Seans</span>
+                            <span class="discount"> %25 İndirim</span>
+                        </div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn-edit">Düzenle</button>
+                        <button class="btn-delete">Sil</button>
+                    </div>
+                </div>
+
+                <div class="beauty-card package-card">
+                    <div class="card-header">
+                        <h3> Saç Bakım Paketi</h3>
+                        <span class="price">₺400</span>
+                    </div>
+                    <div class="card-content">
+                        <p>Kapsamlı saç bakım serisi</p>
+                        <div class="package-services">
+                            <span> Saç Kesimi</span>
+                            <span> Saç Bakımı</span>
+                            <span> Saç Boyama</span>
+                        </div>
+                        <div class="package-details">
+                            <span class="duration">⏱ 2.5 Saat</span>
+                            <span class="sessions"> 2 Seans</span>
+                            <span class="discount"> %12 İndirim</span>
+                        </div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn-edit">Düzenle</button>
+                        <button class="btn-delete">Sil</button>
+                    </div>
+                </div>
+
+                <div class="beauty-card package-card">
+                    <div class="package-badge"> Yeni</div>
+                    <div class="card-header">
+                        <h3> Gelin Paketi</h3>
+                        <span class="price">₺1,200</span>
+                    </div>
+                    <div class="card-content">
+                        <p>Özel günler için hazırlanmış paket</p>
+                        <div class="package-services">
+                            <span> Makyaj</span>
+                            <span> Manikür & Pedikür</span>
+                            <span> Saç Tasarımı</span>
+                            <span> Cilt Bakımı</span>
+                        </div>
+                        <div class="package-details">
+                            <span class="duration">⏱ 4 Saat</span>
+                            <span class="sessions"> 1 Seans</span>
+                            <span class="discount"> %18 İndirim</span>
+                        </div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn-edit">Düzenle</button>
+                        <button class="btn-delete">Sil</button>
+                    </div>
+                </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Package Modal -->
+    <div id="packageModal" class="modal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h3 id="packageModalTitle">Yeni Paket</h3>
+                <button class="modal-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="packageForm">
+                <div class="modal-body">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="packageName">Paket Adı *</label>
+                            <input type="text" id="packageName" name="name" required 
+                                   placeholder="Paket adını girin">
+                        </div>
+                        <div class="form-group">
+                            <label for="packageCategory">Kategori *</label>
+                            <select id="packageCategory" name="category" required>
+                                <option value="">Kategori seçin</option>
+                                <option value="beauty">Güzellik</option>
+                                <option value="skincare">Cilt Bakımı</option>
+                                <option value="relaxation">Rahatlama</option>
+                                <option value="aesthetic">Estetik</option>
+                                <option value="haircare">Saç Bakımı</option>
+                                <option value="special">Özel Günler</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="packagePrice">Fiyat (₺) *</label>
+                            <input type="number" id="packagePrice" name="price" required 
+                                   min="0" step="0.01" placeholder="0.00">
+                        </div>
+                        <div class="form-group">
+                            <label for="packageDuration">Toplam Süre (saat)</label>
+                            <input type="number" id="packageDuration" name="duration" 
+                                   min="0.5" max="10" step="0.5" placeholder="2">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="packageSessions">Seans Sayısı</label>
+                            <input type="number" id="packageSessions" name="sessions" 
+                                   min="1" max="20" placeholder="1">
+                        </div>
+                        <div class="form-group">
+                            <label for="packageDiscount">İndirim (%)</label>
+                            <input type="number" id="packageDiscount" name="discount" 
+                                   min="0" max="100" placeholder="0">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="packageServices">Hizmetler</label>
+                        <textarea id="packageServices" name="services" rows="3" 
+                                  placeholder="Paket içeriğindeki hizmetleri listeleyin..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="packageDescription">Açıklama</label>
+                        <textarea id="packageDescription" name="description" rows="3" 
+                                  placeholder="Paket açıklaması..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="cancelPackage">İptal</button>
+                    <button type="submit" class="btn btn-primary" id="savePackage">Kaydet</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    `,
+    pageScript: 'packages'
+}) %>

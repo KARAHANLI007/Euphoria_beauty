@@ -1,0 +1,167 @@
+<%- include('layout', { 
+    title: 'Dashboard', 
+    currentPage: 'dashboard',
+    user: user,
+    stats: stats,
+    body: `
+                <div class="dashboard-container">
+                    <!-- Stats Cards -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-calendar-alt"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3><%= stats.totalAppointments %></h3>
+                                <p>Toplam Randevu</p>
+                                <span class="stat-change positive">+12% bu ay</span>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3><%= stats.totalCustomers %></h3>
+                                <p>Müşteri</p>
+                                <span class="stat-change positive">+8% bu ay</span>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3><%= stats.totalStaff %></h3>
+                                <p>Personel</p>
+                                <span class="stat-change neutral">Değişim yok</span>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-box"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3><%= stats.totalProducts %></h3>
+                                <p>Ürün</p>
+                                <span class="stat-change positive">+5% bu ay</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dashboard Content -->
+                    <div class="dashboard-grid">
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <h3>Hızlı İşlemler</h3>
+                            </div>
+                            <div class="card-content">
+                                <div class="quick-actions">
+                                    <a href="/appointments" class="quick-action-btn">
+                                        <i class="fas fa-plus"></i>
+                                        <span>Yeni Randevu</span>
+                                    </a>
+                                    <a href="/customers" class="quick-action-btn">
+                                        <i class="fas fa-user-plus"></i>
+                                        <span>Müşteri Ekle</span>
+                                    </a>
+                                    <a href="/staff" class="quick-action-btn">
+                                        <i class="fas fa-user-tie"></i>
+                                        <span>Personel Ekle</span>
+                                    </a>
+                                    <a href="/products" class="quick-action-btn">
+                                        <i class="fas fa-box"></i>
+                                        <span>Ürün Ekle</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <h3>Bugünkü Randevular</h3>
+                                <a href="/appointments" class="view-all">Tümünü Gör</a>
+                            </div>
+                            <div class="card-content">
+                                <div class="today-appointments">
+                                    <div class="appointment-item">
+                                        <div class="appointment-time">09:00</div>
+                                        <div class="appointment-details">
+                                            <div class="customer-name">Ayşe Yılmaz</div>
+                                            <div class="service-name">Saç Kesimi</div>
+                                        </div>
+                                        <div class="appointment-status confirmed">Onaylandı</div>
+                                    </div>
+                                    <div class="appointment-item">
+                                        <div class="appointment-time">10:30</div>
+                                        <div class="appointment-details">
+                                            <div class="customer-name">Mehmet Demir</div>
+                                            <div class="service-name">Sakal Tıraşı</div>
+                                        </div>
+                                        <div class="appointment-status scheduled">Planlandı</div>
+                                    </div>
+                                    <div class="appointment-item">
+                                        <div class="appointment-time">14:00</div>
+                                        <div class="appointment-details">
+                                            <div class="customer-name">Fatma Kaya</div>
+                                            <div class="service-name">Makyaj</div>
+                                        </div>
+                                        <div class="appointment-status confirmed">Onaylandı</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <h3>Son Aktiviteler</h3>
+                                <a href="#" class="view-all">Tümünü Gör</a>
+                            </div>
+                            <div class="card-content">
+                                <div class="activities-list">
+                                    <div class="activity-item">
+                                        <div class="activity-icon">
+                                            <i class="fas fa-calendar-plus"></i>
+                                        </div>
+                                        <div class="activity-content">
+                                            <p>Yeni randevu oluşturuldu</p>
+                                            <span class="activity-time">2 saat önce</span>
+                                        </div>
+                                    </div>
+                                    <div class="activity-item">
+                                        <div class="activity-icon">
+                                            <i class="fas fa-user-plus"></i>
+                                        </div>
+                                        <div class="activity-content">
+                                            <p>Yeni müşteri kaydı</p>
+                                            <span class="activity-time">4 saat önce</span>
+                                        </div>
+                                    </div>
+                                    <div class="activity-item">
+                                        <div class="activity-icon">
+                                            <i class="fas fa-star"></i>
+                                        </div>
+                                        <div class="activity-content">
+                                            <p>Yeni yorum alındı</p>
+                                            <span class="activity-time">6 saat önce</span>
+                                        </div>
+                                    </div>
+                                    <div class="activity-item">
+                                        <div class="activity-icon">
+                                            <i class="fas fa-money-bill-wave"></i>
+                                        </div>
+                                        <div class="activity-content">
+                                            <p>Ödeme alındı</p>
+                                            <span class="activity-time">8 saat önce</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+    `
+}) %>

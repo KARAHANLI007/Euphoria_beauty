@@ -1,0 +1,214 @@
+<%- include('layout', { 
+    title: 'Finans Yönetimi', 
+    currentPage: 'finances',
+    body: `
+    <div class="page-container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <div class="page-title-section">
+                <h1>Finans Yönetimi</h1>
+                <p>Gelir-gider takibi ve finansal raporlar</p>
+            </div>
+            <div class="page-actions">
+                <button class="btn btn-secondary" id="filterBtn">
+                    <i class="fas fa-filter"></i>
+                    Filtrele
+                </button>
+                <button class="btn btn-primary" id="addTransactionBtn">
+                    <i class="fas fa-plus"></i>
+                    Yeni İşlem
+                </button>
+            </div>
+        </div>
+
+        <!-- Financial Overview -->
+        <div class="financial-overview">
+            <div class="overview-cards">
+                <div class="overview-card income">
+                    <div class="card-icon">
+                        <i class="fas fa-arrow-up"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 id="totalIncome">₺0</h3>
+                        <p>Toplam Gelir</p>
+                        <span class="change positive">+15% bu ay</span>
+                    </div>
+                </div>
+                
+                <div class="overview-card expense">
+                    <div class="card-icon">
+                        <i class="fas fa-arrow-down"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 id="totalExpense">₺0</h3>
+                        <p>Toplam Gider</p>
+                        <span class="change negative">+8% bu ay</span>
+                    </div>
+                </div>
+                
+                <div class="overview-card profit">
+                    <div class="card-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 id="netProfit">₺0</h3>
+                        <p>Net Kar</p>
+                        <span class="change positive">+12% bu ay</span>
+                    </div>
+                </div>
+                
+                <div class="overview-card balance">
+                    <div class="card-icon">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 id="currentBalance">₺0</h3>
+                        <p>Mevcut Bakiye</p>
+                        <span class="change neutral">Güncel</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="charts-section">
+            <div class="chart-container">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Gelir-Gider Grafiği</h3>
+                        <div class="chart-controls">
+                            <select id="chartPeriod">
+                                <option value="7">Son 7 Gün</option>
+                                <option value="30" selected>Son 30 Gün</option>
+                                <option value="90">Son 3 Ay</option>
+                                <option value="365">Son 1 Yıl</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="chart-content">
+                        <canvas id="incomeExpenseChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chart-container">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Kategori Bazında Giderler</h3>
+                    </div>
+                    <div class="chart-content">
+                        <canvas id="expenseCategoryChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Transactions Table -->
+        <div class="table-container">
+            <div class="table-header">
+                <div class="table-title">
+                    <h3>İşlem Geçmişi</h3>
+                    <span class="table-count" id="transactionCount">0 işlem</span>
+                </div>
+                <div class="table-actions">
+                    <button class="btn btn-icon" id="refreshBtn" title="Yenile">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                    <button class="btn btn-icon" id="exportBtn" title="Dışa Aktar">
+                        <i class="fas fa-download"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="table-responsive">
+                <table class="data-table" id="transactionsTable">
+                    <thead>
+                        <tr>
+                            <th>Tarih</th>
+                            <th>Açıklama</th>
+                            <th>Kategori</th>
+                            <th>Tür</th>
+                            <th>Tutar</th>
+                            <th>İşlemler</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactionsTableBody">
+                        <tr class="empty-row">
+                            <td colspan="6">
+                                <div class="empty-state">
+                                    <i class="fas fa-chart-line"></i>
+                                    <p>Henüz işlem kaydı yok</p>
+                                    <button class="btn btn-primary" id="addFirstTransaction">İlk İşlemi Ekle</button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Transaction Modal -->
+    <div id="transactionModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="transactionModalTitle">Yeni İşlem</h3>
+                <button class="modal-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="transactionForm">
+                <div class="modal-body">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="transactionType">İşlem Türü *</label>
+                            <select id="transactionType" name="type" required>
+                                <option value="">Seçiniz</option>
+                                <option value="income">Gelir</option>
+                                <option value="expense">Gider</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="transactionCategory">Kategori *</label>
+                            <select id="transactionCategory" name="category" required>
+                                <option value="">Kategori seçin</option>
+                                <option value="appointments">Randevular</option>
+                                <option value="products">Ürün Satışı</option>
+                                <option value="rent">Kira</option>
+                                <option value="utilities">Faturalar</option>
+                                <option value="supplies">Sarf Malzemeleri</option>
+                                <option value="salary">Maaşlar</option>
+                                <option value="marketing">Pazarlama</option>
+                                <option value="other">Diğer</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="transactionAmount">Tutar (₺) *</label>
+                            <input type="number" id="transactionAmount" name="amount" required 
+                                   min="0" step="0.01" placeholder="0.00">
+                        </div>
+                        <div class="form-group">
+                            <label for="transactionDate">Tarih *</label>
+                            <input type="date" id="transactionDate" name="date" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="transactionDescription">Açıklama</label>
+                        <textarea id="transactionDescription" name="description" rows="3" 
+                                  placeholder="İşlem açıklaması..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="cancelTransaction">İptal</button>
+                    <button type="submit" class="btn btn-primary" id="saveTransaction">Kaydet</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    `,
+    pageScript: 'finances'
+}) %>

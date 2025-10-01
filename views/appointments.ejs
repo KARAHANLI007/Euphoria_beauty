@@ -1,0 +1,185 @@
+<%- include('layout', { 
+    title: 'Randevu Yönetimi', 
+    currentPage: 'appointments',
+    body: `
+    <div class="page-container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <div class="page-title-section">
+                <h1>Randevu Yönetimi</h1>
+                <p>Randevuları görüntüleyin, düzenleyin ve yönetin</p>
+            </div>
+            <div class="page-actions">
+                <button class="btn btn-secondary" id="filterBtn">
+                    <i class="fas fa-filter"></i>
+                    Filtrele
+                </button>
+                <button class="btn btn-primary" id="addAppointmentBtn">
+                    <i class="fas fa-plus"></i>
+                    Yeni Randevu
+                </button>
+            </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters-section" id="filtersSection" style="display: none;">
+            <div class="filter-row">
+                <div class="filter-group">
+                    <label>Tarih Aralığı</label>
+                    <input type="date" id="startDate" class="form-control">
+                    <input type="date" id="endDate" class="form-control">
+                </div>
+                <div class="filter-group">
+                    <label>Durum</label>
+                    <select id="statusFilter" class="form-control">
+                        <option value="">Tümü</option>
+                        <option value="scheduled">Planlandı</option>
+                        <option value="confirmed">Onaylandı</option>
+                        <option value="completed">Tamamlandı</option>
+                        <option value="cancelled">İptal</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Personel</label>
+                    <select id="staffFilter" class="form-control">
+                        <option value="">Tümü</option>
+                    </select>
+                </div>
+                <div class="filter-actions">
+                    <button class="btn btn-primary" id="applyFilters">Uygula</button>
+                    <button class="btn btn-secondary" id="clearFilters">Temizle</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Appointments Table -->
+        <div class="table-container">
+            <div class="table-header">
+                <div class="table-title">
+                    <h3>Randevu Listesi</h3>
+                    <span class="table-count" id="appointmentCount">0 randevu</span>
+                </div>
+                <div class="table-actions">
+                    <button class="btn btn-icon" id="refreshBtn" title="Yenile">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                    <button class="btn btn-icon" id="exportBtn" title="Dışa Aktar">
+                        <i class="fas fa-download"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="table-responsive">
+                <table class="data-table" id="appointmentsTable">
+                    <thead>
+                        <tr>
+                            <th>
+                                <input type="checkbox" id="selectAll">
+                            </th>
+                            <th>Müşteri</th>
+                            <th>Personel</th>
+                            <th>Tarih</th>
+                            <th>Saat</th>
+                            <th>Hizmet</th>
+                            <th>Durum</th>
+                            <th>Fiyat</th>
+                            <th>İşlemler</th>
+                        </tr>
+                    </thead>
+                    <tbody id="appointmentsTableBody">
+                        <tr class="empty-row">
+                            <td colspan="9">
+                                <div class="empty-state">
+                                    <i class="fas fa-calendar-alt"></i>
+                                    <p>Henüz randevu bulunmuyor</p>
+                                    <button class="btn btn-primary" id="addFirstAppointment">İlk Randevuyu Ekle</button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Appointment Modal -->
+    <div id="appointmentModal" class="modal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h3 id="appointmentModalTitle">Yeni Randevu</h3>
+                <button class="modal-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="appointmentForm">
+                <div class="modal-body">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="appointmentCustomer">Müşteri *</label>
+                            <select id="appointmentCustomer" name="customerId" required>
+                                <option value="">Müşteri seçin</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="appointmentStaff">Personel *</label>
+                            <select id="appointmentStaff" name="staffId" required>
+                                <option value="">Personel seçin</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="appointmentDate">Tarih *</label>
+                            <input type="date" id="appointmentDate" name="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="appointmentTime">Saat *</label>
+                            <input type="time" id="appointmentTime" name="time" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="appointmentDuration">Süre (dk)</label>
+                            <input type="number" id="appointmentDuration" name="duration" value="60" min="15" max="300">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="appointmentService">Hizmet *</label>
+                            <input type="text" id="appointmentService" name="service" required 
+                                   placeholder="Hizmet adını girin">
+                        </div>
+                        <div class="form-group">
+                            <label for="appointmentPrice">Fiyat (₺)</label>
+                            <input type="number" id="appointmentPrice" name="price" min="0" step="0.01">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="appointmentStatus">Durum</label>
+                            <select id="appointmentStatus" name="status">
+                                <option value="scheduled">Planlandı</option>
+                                <option value="confirmed">Onaylandı</option>
+                                <option value="completed">Tamamlandı</option>
+                                <option value="cancelled">İptal</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="appointmentNotes">Notlar</label>
+                        <textarea id="appointmentNotes" name="notes" rows="3" 
+                                  placeholder="Randevu hakkında notlar..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="cancelAppointment">İptal</button>
+                    <button type="submit" class="btn btn-primary" id="saveAppointment">Kaydet</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    `,
+    pageScript: 'appointments'
+}) %>

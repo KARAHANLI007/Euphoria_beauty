@@ -1,0 +1,258 @@
+<%- include('layout', { 
+    title: 'Kampanyalar', 
+    currentPage: 'promotions',
+    body: `
+    <div class="page-container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <div class="page-title-section">
+                <h1>Kampanya Yönetimi</h1>
+            </div>
+            <div class="page-actions">
+                <button class="btn btn-secondary" id="filterBtn">
+                    <i class="fas fa-filter"></i>
+                    Filtrele
+                </button>
+                <button class="btn btn-primary" id="addPromotionBtn">
+                    <i class="fas fa-plus"></i>
+                    Yeni Kampanya
+                </button>
+            </div>
+        </div>
+
+        <!-- Definitions Tabs -->
+        <div class="settings-container">
+            <div class="settings-tabs">
+                <button class="tab-btn" data-tab="products" onclick="window.location.href='/products'">Ürün Yönetimi</button>
+                <button class="tab-btn" data-tab="services" onclick="window.location.href='/services'">Hizmet Yönetimi</button>
+                <button class="tab-btn" data-tab="treatments" onclick="window.location.href='/treatments'">Tedavi Yönetimi</button>
+                <button class="tab-btn" data-tab="packages" onclick="window.location.href='/packages'">Paket Yönetimi</button>
+                <button class="tab-btn" data-tab="inventory" onclick="window.location.href='/inventory'">Envanter Yönetimi</button>
+                <button class="tab-btn active" data-tab="promotions" onclick="window.location.href='/promotions'">Kampanya Yönetimi</button>
+            </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters-section" id="filtersSection" style="display: none;">
+            <div class="filter-row">
+                <div class="filter-group">
+                    <label>Durum</label>
+                    <select id="statusFilter" class="form-control">
+                        <option value="">Tümü</option>
+                        <option value="active">Aktif</option>
+                        <option value="upcoming">Yakında</option>
+                        <option value="expired">Süresi Doldu</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Kampanya Türü</label>
+                    <select id="typeFilter" class="form-control">
+                        <option value="">Tümü</option>
+                        <option value="discount">İndirim</option>
+                        <option value="package">Paket</option>
+                        <option value="membership">Üyelik</option>
+                        <option value="special">Özel</option>
+                    </select>
+                </div>
+                <div class="filter-actions">
+                    <button class="btn btn-primary" id="applyFilters">Uygula</button>
+                    <button class="btn btn-secondary" id="clearFilters">Temizle</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Promotions Grid -->
+        <div class="promotions-grid">
+                <div class="beauty-card promotion-card">
+                    <div class="promotion-badge active">Aktif</div>
+                    <div class="card-header">
+                        <h3> Yaz İndirimi</h3>
+                        <span class="discount">%30 İndirim</span>
+                    </div>
+                    <div class="card-content">
+                        <p>Tüm cilt bakım hizmetlerinde %30 indirim</p>
+                        <div class="promotion-details">
+                            <div class="detail-item">
+                                <span class="label">Başlangıç:</span>
+                                <span class="value">1 Haziran 2024</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Bitiş:</span>
+                                <span class="value">31 Ağustos 2024</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Kullanım:</span>
+                                <span class="value">45 kez</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn-edit">Düzenle</button>
+                        <button class="btn-delete">Sil</button>
+                    </div>
+                </div>
+
+                <div class="beauty-card promotion-card">
+                    <div class="promotion-badge upcoming">Yakında</div>
+                    <div class="card-header">
+                        <h3> VIP Üyelik</h3>
+                        <span class="discount">%20 İndirim</span>
+                    </div>
+                    <div class="card-content">
+                        <p>VIP üyelere özel tüm hizmetlerde indirim</p>
+                        <div class="promotion-details">
+                            <div class="detail-item">
+                                <span class="label">Başlangıç:</span>
+                                <span class="value">1 Eylül 2024</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Bitiş:</span>
+                                <span class="value">31 Aralık 2024</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Kullanım:</span>
+                                <span class="value">0 kez</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn-edit">Düzenle</button>
+                        <button class="btn-delete">Sil</button>
+                    </div>
+                </div>
+
+                <div class="beauty-card promotion-card">
+                    <div class="promotion-badge expired">Süresi Doldu</div>
+                    <div class="card-header">
+                        <h3> İlk Ziyaret</h3>
+                        <span class="discount">%15 İndirim</span>
+                    </div>
+                    <div class="card-content">
+                        <p>Yeni müşterilere özel ilk ziyaret indirimi</p>
+                        <div class="promotion-details">
+                            <div class="detail-item">
+                                <span class="label">Başlangıç:</span>
+                                <span class="value">1 Mart 2024</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Bitiş:</span>
+                                <span class="value">31 Mayıs 2024</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Kullanım:</span>
+                                <span class="value">23 kez</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn-edit">Düzenle</button>
+                        <button class="btn-delete">Sil</button>
+                    </div>
+                </div>
+
+                <div class="beauty-card promotion-card">
+                    <div class="promotion-badge active">Aktif</div>
+                    <div class="card-header">
+                        <h3> Manikür Paketi</h3>
+                        <span class="discount">₺50 İndirim</span>
+                    </div>
+                    <div class="card-content">
+                        <p>3 manikür alana 1 manikür bedava</p>
+                        <div class="promotion-details">
+                            <div class="detail-item">
+                                <span class="label">Başlangıç:</span>
+                                <span class="value">1 Temmuz 2024</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Bitiş:</span>
+                                <span class="value">31 Temmuz 2024</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Kullanım:</span>
+                                <span class="value">12 kez</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn-edit">Düzenle</button>
+                        <button class="btn-delete">Sil</button>
+                    </div>
+                </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Promotion Modal -->
+    <div id="promotionModal" class="modal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h3 id="promotionModalTitle">Yeni Kampanya</h3>
+                <button class="modal-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="promotionForm">
+                <div class="modal-body">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="promotionName">Kampanya Adı *</label>
+                            <input type="text" id="promotionName" name="name" required 
+                                   placeholder="Kampanya adını girin">
+                        </div>
+                        <div class="form-group">
+                            <label for="promotionType">Kampanya Türü *</label>
+                            <select id="promotionType" name="type" required>
+                                <option value="">Tür seçin</option>
+                                <option value="discount">İndirim</option>
+                                <option value="package">Paket</option>
+                                <option value="membership">Üyelik</option>
+                                <option value="special">Özel</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="promotionDiscount">İndirim (%)</label>
+                            <input type="number" id="promotionDiscount" name="discount" 
+                                   min="0" max="100" placeholder="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="promotionAmount">Sabit İndirim (₺)</label>
+                            <input type="number" id="promotionAmount" name="amount" 
+                                   min="0" step="0.01" placeholder="0.00">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="promotionStartDate">Başlangıç Tarihi *</label>
+                            <input type="date" id="promotionStartDate" name="startDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="promotionEndDate">Bitiş Tarihi *</label>
+                            <input type="date" id="promotionEndDate" name="endDate" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="promotionDescription">Açıklama</label>
+                        <textarea id="promotionDescription" name="description" rows="3" 
+                                  placeholder="Kampanya açıklaması..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="promotionConditions">Şartlar</label>
+                        <textarea id="promotionConditions" name="conditions" rows="2" 
+                                  placeholder="Kampanya şartları..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="cancelPromotion">İptal</button>
+                    <button type="submit" class="btn btn-primary" id="savePromotion">Kaydet</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    `,
+    pageScript: 'promotions'
+}) %>

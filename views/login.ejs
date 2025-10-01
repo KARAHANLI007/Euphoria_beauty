@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giriş - Euphoria Beauty</title>
+    <link rel="stylesheet" href="/css/login-fix.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="login-page">
+    <div class="login-container">
+        <div class="login-info">
+            <h1>BeautyCenter</h1>
+            <p>Profesyonel güzellik merkezi yönetim sistemi</p>
+            <div class="features">
+                <div class="feature-item">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Randevu Yönetimi</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-users"></i>
+                    <span>Müşteri Takibi</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Finansal Raporlar</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-star"></i>
+                    <span>Hizmet Kalitesi</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="login-card">
+            <div class="login-header">
+                <h2>Yönetici Paneli</h2>
+                <p>Hesabınıza giriş yapın</p>
+            </div>
+
+            <form class="login-form" action="/login" method="POST">
+                <% if (error) { %>
+                <div class="alert alert-error">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <%= error %>
+                </div>
+                <% } %>
+
+                <div class="form-group">
+                    <div class="input-with-icon">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="username" name="username" required 
+                               placeholder="Kullanıcı adınızı girin" 
+                               value="<%= typeof username !== 'undefined' ? username : '' %>">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="input-with-icon">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" name="password" required 
+                               placeholder="Şifrenizi girin">
+                        <button type="button" class="password-toggle" id="passwordToggle">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-options">
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="remember">
+                        <span class="checkmark"></span>
+                        Beni hatırla
+                    </label>
+                    <a href="#" class="forgot-password">Şifremi unuttum</a>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-login">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Giriş Yap
+                </button>
+
+                <div class="divider">
+                    <span>veya</span>
+                </div>
+
+                <button type="button" class="btn btn-google">
+                    <i class="fab fa-google"></i>
+                    Google ile Giriş Yap
+                </button>
+            </form>
+
+            <div class="login-footer">
+                <p>&copy; 2024 BeautyCenter Admin. Tüm hakları saklıdır.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Modern Login Page Animations and Effects
+        document.addEventListener('DOMContentLoaded', function() {
+            // Page load animation
+            const container = document.querySelector('.login-container');
+            if (container) {
+                container.style.opacity = '0';
+                container.style.transform = 'translateY(30px)';
+                setTimeout(() => {
+                    container.style.transition = 'all 0.8s ease';
+                    container.style.opacity = '1';
+                    container.style.transform = 'translateY(0)';
+                }, 100);
+            }
+
+            // Feature items staggered animation
+            const featureItemsStagger = document.querySelectorAll('.feature-item');
+            featureItemsStagger.forEach((item, index) => {
+                item.style.opacity = '0';
+                item.style.transform = 'translateX(-20px)';
+                setTimeout(() => {
+                    item.style.transition = 'all 0.6s ease';
+                    item.style.opacity = '1';
+                    item.style.transform = 'translateX(0)';
+                }, 300 + (index * 100));
+            });
+
+            // Form elements animation
+            const formElements = document.querySelectorAll('.form-group, .form-options, .btn-login');
+            formElements.forEach((element, index) => {
+                element.style.opacity = '0';
+                element.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    element.style.transition = 'all 0.6s ease';
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }, 800 + (index * 100));
+            });
+
+            // Password toggle functionality with animation
+            const passwordToggle = document.getElementById('passwordToggle');
+            if (passwordToggle) {
+                passwordToggle.addEventListener('click', function() {
+                    const passwordInput = document.getElementById('password');
+                    const icon = this.querySelector('i');
+                    
+                    // Add click animation
+                    this.style.transform = 'scale(0.9)';
+                    setTimeout(() => {
+                        this.style.transform = 'scale(1)';
+                    }, 150);
+                    
+                    if (passwordInput.type === 'password') {
+                        passwordInput.type = 'text';
+                        icon.classList.remove('fa-eye');
+                        icon.classList.add('fa-eye-slash');
+                    } else {
+                        passwordInput.type = 'password';
+                        icon.classList.remove('fa-eye-slash');
+                        icon.classList.add('fa-eye');
+                    }
+                });
+            }
+
+            // Enhanced form validation with visual feedback
+            const loginForm = document.querySelector('.login-form');
+            if (loginForm) {
+                const inputs = loginForm.querySelectorAll('input[required]');
+                
+                inputs.forEach(input => {
+                    input.addEventListener('blur', function() {
+                        if (this.value.trim() === '') {
+                            this.style.borderColor = '#ef4444';
+                            this.style.boxShadow = '0 0 0 4px rgba(239, 68, 68, 0.1)';
+                        } else {
+                            this.style.borderColor = '#10b981';
+                            this.style.boxShadow = '0 0 0 4px rgba(16, 185, 129, 0.1)';
+                        }
+                    });
+
+                    input.addEventListener('focus', function() {
+                        this.style.borderColor = '#6b21a8';
+                        this.style.boxShadow = '0 0 0 4px rgba(107, 33, 168, 0.1)';
+                    });
+                });
+
+                loginForm.addEventListener('submit', function(e) {
+                    const username = document.getElementById('username').value.trim();
+                    const password = document.getElementById('password').value.trim();
+                    
+                    if (!username || !password) {
+                        e.preventDefault();
+                        
+                        // Show error animation
+                        const btn = document.querySelector('.btn-login');
+                        btn.style.animation = 'shake 0.5s ease-in-out';
+                        setTimeout(() => {
+                            btn.style.animation = '';
+                        }, 500);
+                        
+                        // Show custom alert
+                        showCustomAlert('Lütfen tüm alanları doldurun!', 'error');
+                        return false;
+                    } else {
+                        // Show loading state
+                        const btn = document.querySelector('.btn-login');
+                        const originalText = btn.innerHTML;
+                        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Giriş yapılıyor...';
+                        btn.disabled = true;
+                        
+                        // Re-enable after 3 seconds (in case of server delay)
+                        setTimeout(() => {
+                            btn.innerHTML = originalText;
+                            btn.disabled = false;
+                        }, 3000);
+                    }
+                });
+            }
+
+            // Custom alert function
+            function showCustomAlert(message, type = 'error') {
+                const alertDiv = document.createElement('div');
+                alertDiv.className = `alert alert-${type}`;
+                alertDiv.innerHTML = `
+                    <i class="fas fa-${type === 'error' ? 'exclamation-circle' : type === 'info' ? 'info-circle' : 'check-circle'}"></i>
+                    ${message}
+                `;
+                
+                const form = document.querySelector('.login-form');
+                form.insertBefore(alertDiv, form.firstChild);
+                
+                // Auto remove after 5 seconds
+                setTimeout(() => {
+                    alertDiv.style.opacity = '0';
+                    alertDiv.style.transform = 'translateY(-10px)';
+                    setTimeout(() => {
+                        alertDiv.remove();
+                    }, 300);
+                }, 5000);
+            }
+
+            // Add shake animation CSS
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes shake {
+                    0%, 100% { transform: translateX(0); }
+                    25% { transform: translateX(-5px); }
+                    75% { transform: translateX(5px); }
+                }
+            `;
+            document.head.appendChild(style);
+
+
+            // Add hover effects to feature items
+            const featureItemsHover = document.querySelectorAll('.feature-item');
+            featureItemsHover.forEach(item => {
+                item.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px) scale(1.02)';
+                });
+                
+                item.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+
+            // Google login button functionality
+            const googleBtn = document.querySelector('.btn-google');
+            if (googleBtn) {
+                googleBtn.addEventListener('click', function() {
+                    // Add click animation
+                    this.style.transform = 'scale(0.98)';
+                    setTimeout(() => {
+                        this.style.transform = 'scale(1)';
+                    }, 150);
+                    
+                    // Show loading state
+                    const originalText = this.innerHTML;
+                    this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Google ile giriş yapılıyor...';
+                    this.disabled = true;
+                    
+                    // Simulate Google login (replace with actual Google OAuth)
+                    setTimeout(() => {
+                        this.innerHTML = originalText;
+                        this.disabled = false;
+                        showCustomAlert('Google giriş özelliği yakında aktif olacak!', 'info');
+                    }, 2000);
+                });
+            }
+        });
+    </script>
+</body>
+</html>

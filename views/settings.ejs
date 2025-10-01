@@ -1,0 +1,290 @@
+<%- include('layout', { 
+    title: 'Ayarlar', 
+    currentPage: 'settings',
+    body: `
+    <div class="page-container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <div class="page-title-section">
+            </div>
+        </div>
+
+        <!-- Settings Tabs -->
+        <div class="settings-container">
+            <div class="settings-tabs">
+                <button class="tab-btn active" data-tab="general">Genel</button>
+                <button class="tab-btn" data-tab="business">İşletme</button>
+                <button class="tab-btn" data-tab="notifications">Bildirimler</button>
+                <button class="tab-btn" data-tab="security">Güvenlik</button>
+                <button class="tab-btn" data-tab="backup">Yedekleme</button>
+            </div>
+
+            <div class="settings-content">
+                <!-- General Settings -->
+                <div class="tab-content active" id="general">
+                    <div class="settings-card">
+                        <h3>Genel Ayarlar</h3>
+                        <form id="generalSettingsForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="siteName">Site Adı</label>
+                                    <input type="text" id="siteName" name="siteName" value="BeautyCenter Admin">
+                                </div>
+                                <div class="form-group">
+                                    <label for="timezone">Saat Dilimi</label>
+                                    <select id="timezone" name="timezone">
+                                        <option value="Europe/Istanbul" selected>Türkiye (GMT+3)</option>
+                                        <option value="Europe/London">Londra (GMT+0)</option>
+                                        <option value="America/New_York">New York (GMT-5)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="dateFormat">Tarih Formatı</label>
+                                    <select id="dateFormat" name="dateFormat">
+                                        <option value="DD/MM/YYYY" selected>GG/AA/YYYY</option>
+                                        <option value="MM/DD/YYYY">AA/GG/YYYY</option>
+                                        <option value="YYYY-MM-DD">YYYY-AA-GG</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="timeFormat">Saat Formatı</label>
+                                    <select id="timeFormat" name="timeFormat">
+                                        <option value="24" selected>24 Saat</option>
+                                        <option value="12">12 Saat (AM/PM)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="language">Dil</label>
+                                <select id="language" name="language">
+                                    <option value="tr" selected>Türkçe</option>
+                                    <option value="en">English</option>
+                                </select>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary">Kaydet</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Business Settings -->
+                <div class="tab-content" id="business">
+                    <div class="settings-card">
+                        <h3>İşletme Bilgileri</h3>
+                        <form id="businessSettingsForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="businessName">İşletme Adı</label>
+                                    <input type="text" id="businessName" name="businessName" 
+                                           value="BeautyCenter Güzellik Merkezi">
+                                </div>
+                                <div class="form-group">
+                                    <label for="businessPhone">Telefon</label>
+                                    <input type="tel" id="businessPhone" name="businessPhone" 
+                                           placeholder="0555 123 45 67">
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="businessEmail">Email</label>
+                                    <input type="email" id="businessEmail" name="businessEmail" 
+                                           placeholder="info@beautycenter.com">
+                                </div>
+                                <div class="form-group">
+                                    <label for="businessWebsite">Website</label>
+                                    <input type="url" id="businessWebsite" name="businessWebsite" 
+                                           placeholder="https://www.beautycenter.com">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="businessAddress">Adres</label>
+                                <textarea id="businessAddress" name="businessAddress" rows="3" 
+                                          placeholder="İşletme adresi..."></textarea>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="businessTaxNumber">Vergi No</label>
+                                    <input type="text" id="businessTaxNumber" name="businessTaxNumber" 
+                                           placeholder="1234567890">
+                                </div>
+                                <div class="form-group">
+                                    <label for="businessCurrency">Para Birimi</label>
+                                    <select id="businessCurrency" name="businessCurrency">
+                                        <option value="TRY" selected>₺ Türk Lirası</option>
+                                        <option value="USD">$ Amerikan Doları</option>
+                                        <option value="EUR">€ Euro</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary">Kaydet</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Notification Settings -->
+                <div class="tab-content" id="notifications">
+                    <div class="settings-card">
+                        <h3>Bildirim Ayarları</h3>
+                        <form id="notificationSettingsForm">
+                            <div class="notification-group">
+                                <h4>Email Bildirimleri</h4>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="emailAppointments" checked>
+                                        <span class="checkmark"></span>
+                                        Yeni randevu bildirimleri
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="emailReminders" checked>
+                                        <span class="checkmark"></span>
+                                        Randevu hatırlatmaları
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="emailReports">
+                                        <span class="checkmark"></span>
+                                        Günlük raporlar
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="notification-group">
+                                <h4>Sistem Bildirimleri</h4>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="systemUpdates" checked>
+                                        <span class="checkmark"></span>
+                                        Sistem güncellemeleri
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="securityAlerts" checked>
+                                        <span class="checkmark"></span>
+                                        Güvenlik uyarıları
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="backupReminders">
+                                        <span class="checkmark"></span>
+                                        Yedekleme hatırlatmaları
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary">Kaydet</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Security Settings -->
+                <div class="tab-content" id="security">
+                    <div class="settings-card">
+                        <h3>Güvenlik Ayarları</h3>
+                        <form id="securitySettingsForm">
+                            <div class="form-group">
+                                <label for="currentPassword">Mevcut Şifre</label>
+                                <input type="password" id="currentPassword" name="currentPassword">
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="newPassword">Yeni Şifre</label>
+                                    <input type="password" id="newPassword" name="newPassword">
+                                </div>
+                                <div class="form-group">
+                                    <label for="confirmPassword">Şifre Tekrar</label>
+                                    <input type="password" id="confirmPassword" name="confirmPassword">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="sessionTimeout">Oturum Zaman Aşımı (dakika)</label>
+                                <input type="number" id="sessionTimeout" name="sessionTimeout" 
+                                       value="60" min="15" max="480">
+                            </div>
+                            
+                            <div class="checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="twoFactorAuth">
+                                    <span class="checkmark"></span>
+                                    İki faktörlü kimlik doğrulama
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="loginNotifications" checked>
+                                    <span class="checkmark"></span>
+                                    Giriş bildirimleri
+                                </label>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary">Güncelle</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Backup Settings -->
+                <div class="tab-content" id="backup">
+                    <div class="settings-card">
+                        <h3>Yedekleme Ayarları</h3>
+                        <div class="backup-actions">
+                            <button class="btn btn-primary" id="createBackup">
+                                <i class="fas fa-download"></i>
+                                Manuel Yedekleme Oluştur
+                            </button>
+                            <button class="btn btn-secondary" id="restoreBackup">
+                                <i class="fas fa-upload"></i>
+                                Yedekten Geri Yükle
+                            </button>
+                        </div>
+                        
+                        <div class="backup-schedule">
+                            <h4>Otomatik Yedekleme</h4>
+                            <form id="backupScheduleForm">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="backupFrequency">Sıklık</label>
+                                        <select id="backupFrequency" name="backupFrequency">
+                                            <option value="daily">Günlük</option>
+                                            <option value="weekly" selected>Haftalık</option>
+                                            <option value="monthly">Aylık</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="backupTime">Saat</label>
+                                        <input type="time" id="backupTime" name="backupTime" value="02:00">
+                                    </div>
+                                </div>
+                                
+                                <div class="checkbox-group">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="autoBackup" checked>
+                                        <span class="checkmark"></span>
+                                        Otomatik yedeklemeyi etkinleştir
+                                    </label>
+                                </div>
+                                
+                                <button type="submit" class="btn btn-primary">Kaydet</button>
+                            </form>
+                        </div>
+                        
+                        <div class="backup-history">
+                            <h4>Yedekleme Geçmişi</h4>
+                            <div class="backup-list" id="backupList">
+                                <div class="empty-state">
+                                    <i class="fas fa-database"></i>
+                                    <p>Henüz yedekleme yapılmamış</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    `,
+    pageScript: 'settings'
+}) %>

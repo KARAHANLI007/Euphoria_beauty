@@ -1,0 +1,249 @@
+<%- include('layout', { 
+    title: 'Yorumlar', 
+    currentPage: 'reviews',
+    body: `
+    <div class="page-container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <div class="page-title-section">
+                <h1>Müşteri Yorumları</h1>
+                <p>Müşteri geri bildirimlerini görüntüleyin ve yönetin</p>
+            </div>
+            <div class="page-actions">
+                <button class="btn btn-secondary" id="filterBtn">
+                    <i class="fas fa-filter"></i>
+                    Filtrele
+                </button>
+                <button class="btn btn-primary" id="exportBtn">
+                    <i class="fas fa-download"></i>
+                    Dışa Aktar
+                </button>
+            </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters-section" id="filtersSection" style="display: none;">
+            <div class="filter-row">
+                <div class="filter-group">
+                    <label>Puan</label>
+                    <select id="ratingFilter" class="form-control">
+                        <option value="">Tümü</option>
+                        <option value="5">5 Yıldız</option>
+                        <option value="4">4 Yıldız</option>
+                        <option value="3">3 Yıldız</option>
+                        <option value="2">2 Yıldız</option>
+                        <option value="1">1 Yıldız</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Hizmet</label>
+                    <select id="serviceFilter" class="form-control">
+                        <option value="">Tümü</option>
+                        <option value="skincare">Cilt Bakımı</option>
+                        <option value="manicure">Manikür</option>
+                        <option value="makeup">Makyaj</option>
+                        <option value="haircut">Saç Kesimi</option>
+                        <option value="package">Paket</option>
+                    </select>
+                </div>
+                <div class="filter-actions">
+                    <button class="btn btn-primary" id="applyFilters">Uygula</button>
+                    <button class="btn btn-secondary" id="clearFilters">Temizle</button>
+                </div>
+            </div>
+        </div>
+
+<div class="reviews-summary">
+    <div class="summary-card">
+        <div class="summary-content">
+            <div class="rating-overview">
+                <span class="rating-number">4.8</span>
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <span class="rating-count">89 değerlendirme</span>
+            </div>
+        </div>
+    </div>
+    <div class="summary-card">
+        <div class="summary-content">
+            <h4>Pozitif Yorumlar</h4>
+            <span class="positive-count">78</span>
+        </div>
+    </div>
+    <div class="summary-card">
+        <div class="summary-content">
+            <h4>Nötr Yorumlar</h4>
+            <span class="neutral-count">8</span>
+        </div>
+    </div>
+    <div class="summary-card">
+        <div class="summary-content">
+            <h4>Negatif Yorumlar</h4>
+            <span class="negative-count">3</span>
+        </div>
+    </div>
+</div>
+
+<div class="reviews-list">
+    <div class="review-card">
+        <div class="review-header">
+            <div class="reviewer-info">
+                <div class="reviewer-avatar">A</div>
+                <div class="reviewer-details">
+                    <h4>Ayşe Yılmaz</h4>
+                    <span class="review-date">2 gün önce</span>
+                </div>
+            </div>
+            <div class="review-rating">
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+            </div>
+        </div>
+        <div class="review-content">
+            <p>Harika bir deneyim yaşadım! Personel çok ilgili ve profesyonel. Cilt bakımı sonrası cildim çok daha güzel görünüyor. Kesinlikle tekrar geleceğim.</p>
+            <div class="review-service">
+                <span class="service-tag">🧴 Cilt Bakımı</span>
+            </div>
+        </div>
+        <div class="review-actions">
+            <button class="btn-reply">Yanıtla</button>
+            <button class="btn-flag">Raporla</button>
+        </div>
+    </div>
+
+    <div class="review-card">
+        <div class="review-header">
+            <div class="reviewer-info">
+                <div class="reviewer-avatar">M</div>
+                <div class="reviewer-details">
+                    <h4>Mehmet Demir</h4>
+                    <span class="review-date">1 hafta önce</span>
+                </div>
+            </div>
+            <div class="review-rating">
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="far fa-star"></i>
+                </div>
+            </div>
+        </div>
+        <div class="review-content">
+            <p>Genel olarak memnun kaldım. Saç kesimi güzel oldu ama biraz uzun sürdü. Personel nazik ve ilgiliydi.</p>
+            <div class="review-service">
+                <span class="service-tag">💇‍♀️ Saç Kesimi</span>
+            </div>
+        </div>
+        <div class="review-actions">
+            <button class="btn-reply">Yanıtla</button>
+            <button class="btn-flag">Raporla</button>
+        </div>
+    </div>
+
+    <div class="review-card">
+        <div class="review-header">
+            <div class="reviewer-info">
+                <div class="reviewer-avatar">F</div>
+                <div class="reviewer-details">
+                    <h4>Fatma Kaya</h4>
+                    <span class="review-date">2 hafta önce</span>
+                </div>
+            </div>
+            <div class="review-rating">
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+            </div>
+        </div>
+        <div class="review-content">
+            <p>Mükemmel! Gelin paketi aldım ve her şey harikaydı. Makyajım çok güzel oldu, saçım da harika görünüyordu. Özel günümde çok güzel hissettim.</p>
+            <div class="review-service">
+                <span class="service-tag"> Gelin Paketi</span>
+            </div>
+        </div>
+        <div class="review-actions">
+            <button class="btn-reply">Yanıtla</button>
+            <button class="btn-flag">Raporla</button>
+        </div>
+    </div>
+
+    <div class="review-card">
+        <div class="review-header">
+            <div class="reviewer-info">
+                <div class="reviewer-avatar">E</div>
+                <div class="reviewer-details">
+                    <h4>Elif Özkan</h4>
+                    <span class="review-date">3 hafta önce</span>
+                </div>
+            </div>
+            <div class="review-rating">
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="far fa-star"></i>
+                    <i class="far fa-star"></i>
+                </div>
+            </div>
+        </div>
+        <div class="review-content">
+            <p>Manikür hizmeti aldım. Sonuç güzel oldu ama randevu saatinde gecikme yaşandı. Personel özür diledi ama yine de rahatsız ediciydi.</p>
+            <div class="review-service">
+                <span class="service-tag"> Manikür</span>
+            </div>
+        </div>
+        <div class="review-actions">
+            <button class="btn-reply">Yanıtla</button>
+            <button class="btn-flag">Raporla</button>
+        </div>
+    </div>
+
+    <div class="review-card">
+        <div class="review-header">
+            <div class="reviewer-info">
+                <div class="reviewer-avatar">S</div>
+                <div class="reviewer-details">
+                    <h4>Selin Arslan</h4>
+                    <span class="review-date">1 ay önce</span>
+                </div>
+            </div>
+            <div class="review-rating">
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+            </div>
+        </div>
+        <div class="review-content">
+            <p>VIP paketi aldım ve her şey mükemmeldi! 4 saat boyunca harika bir deneyim yaşadım. Tüm personel çok profesyonel ve ilgili. Kesinlikle tavsiye ederim.</p>
+            <div class="review-service">
+                <span class="service-tag"> VIP Paketi</span>
+            </div>
+        </div>
+        <div class="review-actions">
+            <button class="btn-reply">Yanıtla</button>
+            <button class="btn-flag">Raporla</button>
+        </div>
+    </div>
+    `,
+    pageScript: 'reviews'
+}) %>

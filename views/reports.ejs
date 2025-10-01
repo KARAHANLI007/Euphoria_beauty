@@ -1,0 +1,199 @@
+<%- include('layout', { 
+    title: 'Raporlar', 
+    currentPage: 'reports',
+    body: `
+    <div class="page-container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <div class="page-title-section">
+                <h1>Raporlar & Analizler</h1>
+                <p>Detaylı işletme raporları ve analizler</p>
+            </div>
+            <div class="page-actions">
+                <button class="btn btn-secondary" id="filterBtn">
+                    <i class="fas fa-filter"></i>
+                    Filtrele
+                </button>
+                <button class="btn btn-primary" id="exportReportBtn">
+                    <i class="fas fa-download"></i>
+                    Rapor İndir
+                </button>
+            </div>
+        </div>
+
+        <!-- Date Range Filter -->
+        <div class="filters-section" id="filtersSection" style="display: none;">
+            <div class="filter-row">
+                <div class="filter-group">
+                    <label>Tarih Aralığı</label>
+                    <input type="date" id="startDate" class="form-control">
+                    <input type="date" id="endDate" class="form-control">
+                </div>
+                <div class="filter-group">
+                    <label>Rapor Türü</label>
+                    <select id="reportType" class="form-control">
+                        <option value="">Tümü</option>
+                        <option value="financial">Finansal</option>
+                        <option value="appointments">Randevu</option>
+                        <option value="customers">Müşteri</option>
+                        <option value="services">Hizmet</option>
+                    </select>
+                </div>
+                <div class="filter-actions">
+                    <button class="btn btn-primary" id="applyFilters">Uygula</button>
+                    <button class="btn btn-secondary" id="clearFilters">Temizle</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reports Grid -->
+        <div class="reports-grid">
+                <div class="beauty-card">
+                    <div class="card-header">
+                        <h3> Gelir Raporu</h3>
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="card-content">
+                        <div class="report-stats">
+                            <div class="stat-item">
+                                <span class="stat-label">Bu Ay</span>
+                                <span class="stat-value">₺45,000</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Geçen Ay</span>
+                                <span class="stat-value">₺38,500</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Artış</span>
+                                <span class="stat-value positive">+16.9%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="beauty-card">
+                    <div class="card-header">
+                        <h3> Randevu Analizi</h3>
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <div class="card-content">
+                        <div class="report-stats">
+                            <div class="stat-item">
+                                <span class="stat-label">Toplam Randevu</span>
+                                <span class="stat-value">156</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Tamamlanan</span>
+                                <span class="stat-value">142</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">İptal Oranı</span>
+                                <span class="stat-value negative">9%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="beauty-card">
+                    <div class="card-header">
+                        <h3> Müşteri Analizi</h3>
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="card-content">
+                        <div class="report-stats">
+                            <div class="stat-item">
+                                <span class="stat-label">Toplam Müşteri</span>
+                                <span class="stat-value">89</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Yeni Müşteri</span>
+                                <span class="stat-value">12</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Sadık Müşteri</span>
+                                <span class="stat-value">67</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="beauty-card">
+                    <div class="card-header">
+                        <h3> Hizmet Analizi</h3>
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <div class="card-content">
+                        <div class="service-chart">
+                            <div class="chart-item">
+                                <span class="service-name">Cilt Bakımı</span>
+                                <div class="chart-bar">
+                                    <div class="chart-fill" style="width: 85%"></div>
+                                </div>
+                                <span class="service-count">45</span>
+                            </div>
+                            <div class="chart-item">
+                                <span class="service-name">Manikür</span>
+                                <div class="chart-bar">
+                                    <div class="chart-fill" style="width: 70%"></div>
+                                </div>
+                                <span class="service-count">38</span>
+                            </div>
+                            <div class="chart-item">
+                                <span class="service-name">Makyaj</span>
+                                <div class="chart-bar">
+                                    <div class="chart-fill" style="width: 60%"></div>
+                                </div>
+                                <span class="service-count">32</span>
+                            </div>
+                            <div class="chart-item">
+                                <span class="service-name">Saç Kesimi</span>
+                                <div class="chart-bar">
+                                    <div class="chart-fill" style="width: 55%"></div>
+                                </div>
+                                <span class="service-count">28</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="beauty-card">
+                    <div class="card-header">
+                        <h3> Müşteri Memnuniyeti</h3>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="card-content">
+                        <div class="satisfaction-stats">
+                            <div class="rating-overview">
+                                <span class="rating-number">4.8</span>
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <span class="rating-count">(89 değerlendirme)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="beauty-card">
+                    <div class="card-header">
+                        <h3> Trend Analizi</h3>
+                        <i class="fas fa-chart-area"></i>
+                    </div>
+                    <div class="card-content">
+                        <div class="trend-info">
+                            <p> En popüler hizmet: Cilt Bakımı</p>
+                            <p> En yoğun saat: 14:00-16:00</p>
+                            <p> En yoğun gün: Cumartesi</p>
+                            <p> En karlı hizmet: Estetik Paketi</p>
+                        </div>
+                    </div>
+                </div>
+        </div>
+    </div>
+    `,
+    pageScript: 'reports'
+}) %>
